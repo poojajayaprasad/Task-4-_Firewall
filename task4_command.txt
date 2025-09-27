@@ -1,0 +1,16 @@
+# Commands used for Task 4: Windows Firewall Management
+
+# Step 3: Check Current Firewall Rules
+Get-NetFirewallRule | Select DisplayName, Enabled, Direction, Action
+
+# Step 4: Block Telnet (Port 23)
+New-NetFirewallRule -DisplayName "Block Telnet" -Direction Inbound -Action Block -Protocol TCP -LocalPort 23
+
+# Step 5: Test if Block Works
+Test-NetConnection -ComputerName localhost -Port 23
+
+# Step 6: Allow SSH (Port 22)
+New-NetFirewallRule -DisplayName "Allow SSH" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 22
+
+# Step 7: Remove the Telnet Rule
+Get-NetFirewallRule -DisplayName "Block Telnet" | Remove-NetFirewallRule
